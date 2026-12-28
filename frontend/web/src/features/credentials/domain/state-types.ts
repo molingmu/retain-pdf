@@ -9,6 +9,7 @@ export interface CredentialsFields {
   paddleToken: string;
   mineruToken?: string;
   glmOcrToken?: string;
+  deepseekOcrToken?: string;
   translationCredentialRef: string;
   modelApiKey: string;
 }
@@ -36,6 +37,7 @@ export interface DeepSeekBalanceState {
 }
 
 export interface OcrTokenOptions {
+  translationBaseUrl?: string;
   providerId?: string;
   defaultPaddleToken?: () => string;
 }

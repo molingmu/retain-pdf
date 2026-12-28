@@ -146,7 +146,7 @@ mod ocr_provider_tests {
     #[test]
     fn ocr_providers_come_from_the_backend_manifest() {
         let ids: Vec<&str> = ocr_providers().iter().map(|provider| provider.id.as_str()).collect();
-        assert_eq!(ids, ["mineru", "paddle", "glm_ocr"]);
+        assert_eq!(ids, ["mineru", "paddle", "glm_ocr", "deepseek_ocr"]);
         assert_eq!(ocr_provider("paddle").unwrap().token_key, "paddle_token");
         assert_eq!(ocr_provider("mineru").unwrap().token_key, "mineru_token");
         assert_eq!(ocr_provider("glm_ocr").unwrap().label, "GLM-OCR");

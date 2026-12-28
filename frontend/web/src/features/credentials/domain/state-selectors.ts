@@ -2,7 +2,7 @@ import type {
   CredentialsFields,
   OcrTokenOptions,
 } from "./state-types.js";
-import { normalizeOcrProvider, ocrKeyBorrowable } from "@/platform/config/providers.js";
+import { canShareOcrKey, normalizeOcrProvider, ocrKeyBorrowable } from "@/platform/config/providers.js";
 
 export function ocrTokenFromCredentials(
   credentials: Partial<CredentialsFields> = {},
@@ -12,6 +12,7 @@ export function ocrTokenFromCredentials(
   if (provider === "mineru") {
     return credentials.mineruToken || "";
   }
+  if (provider === "deepseek_ocr") return credentials.deepseekOcrToken || "";
   if (provider === "glm_ocr") {
     return credentials.glmOcrToken || "";
   }
@@ -24,7 +25,7 @@ export function ocrTokenFromCredentials(
 
 /**
  * 这家 OCR 现在能不能用（上传弹窗挑 OCR 时，没设好的那几家灰掉）：本机存了它的 Token；或者它就是设置里选的那家、
- * 存的是凭据库引用；或者是 GLM-OCR、可以借翻译的 key。
+ * 存的是凭据库引用；或者能复用同一服务商的翻译 Key。
  */
 export function ocrReadyFor(
   credentials: Partial<CredentialsFields> = {},
@@ -35,7 +36,9 @@ export function ocrReadyFor(
   const ownRef = provider === normalizeOcrProvider(credentials.ocrProvider) && Boolean(credentials.ocrCredentialRef);
   return ownRef
     || Boolean(ocrTokenFromCredentials(credentials, { ...options, providerId: provider }))
-    || (ocrKeyBorrowable(provider) && translationReady);
+    || (translationReady && (options.translationBaseUrl === undefined
+      ? ocrKeyBorrowable(provider)
+      : canShareOcrKey(provider, options.translationBaseUrl)));
 }
 
 export function hasCompleteCredentials(
@@ -43,7 +46,7 @@ export function hasCompleteCredentials(
   options: OcrTokenOptions = {},
 ): boolean {
   const translationReady = Boolean(credentials.modelApiKey || credentials.translationCredentialRef);
-  // GLM-OCR 没填自己的 key 时借智谱翻译的 key（保存时已经核过翻译是智谱）。
+  // 已保存的设置在保存时核对过翻译主机。
   const ocrReady = Boolean(credentials.ocrCredentialRef || ocrTokenFromCredentials(credentials, options))
     || (ocrKeyBorrowable(options.providerId || credentials.ocrProvider) && translationReady);
   return ocrReady && translationReady;

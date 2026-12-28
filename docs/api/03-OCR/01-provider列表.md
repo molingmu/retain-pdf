@@ -166,3 +166,5 @@ GLM-OCR 不限、`always`、借 `open.bigmodel.cn` 的 key；Local OCR 不限、
 - 表单字段从 `credential` 和 `options` 生成；`client_settable: false` 的选项不要做成输入框，也不要发。
 - `credential` 为 `null` 时不展示凭据输入。
 - provider-specific 非密钥参数写入 `ocr.options`。
+
+DeepSeek 的凭据、选页和上传限制见 [DeepSeek OCR](./07-DeepSeek-OCR.md)。

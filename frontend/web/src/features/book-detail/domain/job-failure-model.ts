@@ -175,6 +175,7 @@ const PROVIDER_LABELS: Readonly<Record<string, string>> = Object.freeze({
   paddle: "PaddleOCR",
   mineru: "MinerU",
   glm_ocr: "GLM-OCR",
+  deepseek_ocr: "DeepSeek OCR",
   local: "本机 OCR",
   openai: "OpenAI",
   anthropic: "Anthropic",

@@ -103,15 +103,15 @@ pub fn ocr_section(settings: &Settings, options: &TranslateOptions) -> Result<Ma
         };
         match token.map(str::trim).filter(|token| !token.is_empty()) {
             Some(token) => match known.id.as_str() {
-                // GLM-OCR 没有专用字段，内联 key 放 options.credential；不给时后端借智谱翻译的 key。
-                "glm_ocr" => {
+                // 命令型服务的内联 key 放 options.credential；不给时后端按主机名匹配翻译凭据。
+                "glm_ocr" | "deepseek_ocr" => {
                     ocr.insert("options".into(), json!({ "credential": token }));
                 }
                 id => {
                     ocr.insert(format!("{id}_token"), json!(token));
                 }
             },
-            None if known.id == "glm_ocr" => {}
+            None if matches!(known.id.as_str(), "glm_ocr" | "deepseek_ocr") => {}
             None => bail!("OCR 服务商 {provider} 要 token：retainpdf config set ocr.{} <token>", known.token_key),
         }
         if known.id == "paddle" {

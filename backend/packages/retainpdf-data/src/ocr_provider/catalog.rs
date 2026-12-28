@@ -499,7 +499,7 @@ mod tests {
     fn supported_provider_keys_lists_all_supported_backends() {
         assert_eq!(
             supported_provider_keys(),
-            vec!["mineru", "paddle", "glm_ocr", "local"]
+            vec!["mineru", "paddle", "glm_ocr", "deepseek_ocr", "local"]
         );
     }
 

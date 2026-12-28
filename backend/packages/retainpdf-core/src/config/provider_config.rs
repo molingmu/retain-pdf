@@ -313,7 +313,7 @@ mod tests {
     #[test]
     fn bundled_manifest_declares_every_provider_completely() {
         let providers = bundled_provider_definitions();
-        for key in ["mineru", "paddle", "glm_ocr", "local"] {
+        for key in ["mineru", "paddle", "glm_ocr", "deepseek_ocr", "local"] {
             assert!(providers.contains_key(key), "清单里没有 {key}");
         }
         for (key, definition) in &providers {

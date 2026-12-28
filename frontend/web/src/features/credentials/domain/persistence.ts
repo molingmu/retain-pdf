@@ -39,6 +39,7 @@ export async function persistDesktopCredentialsFromDialog({
       paddleToken,
       mineruToken: `${values.mineruToken || ""}`.trim(),
       glmOcrToken: `${values.glmOcrToken || ""}`.trim(),
+      deepseekOcrToken: `${values.deepseekOcrToken || ""}`.trim(),
       translationCredentialRef,
       modelApiKey,
       markConfigured: setupModePort.currentSetupMode(),

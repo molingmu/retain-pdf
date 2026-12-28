@@ -88,7 +88,13 @@ def run_local_command_ocr_to_job_dir(args: SimpleNamespace) -> OcrProviderResult
 
     timeout_seconds = _configured_timeout_seconds(args)
     try:
-        command_argv = shlex.split(command)
+        # POSIX shlex consumes backslashes in unquoted Windows paths.
+        lexer = shlex.shlex(command, posix=True)
+        lexer.whitespace_split = True
+        lexer.commenters = ""
+        if os.name == "nt":
+            lexer.escape = ""
+        command_argv = list(lexer)
     except ValueError as exc:
         raise RuntimeError(f"local OCR provider command could not be parsed: {exc}") from exc
     if not command_argv:

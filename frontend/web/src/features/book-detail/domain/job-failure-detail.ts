@@ -79,7 +79,7 @@ export type JobFailureFacts = {
   detail: string;
 };
 
-const OCR_VENDORS: readonly string[] = ["paddle", "mineru", "glm_ocr"];
+const OCR_VENDORS: readonly string[] = ["paddle", "mineru", "glm_ocr", "deepseek_ocr"];
 
 function hostOf(value: unknown): string {
   try {

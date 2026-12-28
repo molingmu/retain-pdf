@@ -281,3 +281,18 @@ test("GLM-OCR：翻译是智谱时可以不填 key；翻译是别家时要填", 
   assert.equal(zhipu.port.getCredentials().glmOcrToken, "own-glm-key", "填了就存自己的 key");
 });
 
+
+test("DeepSeek OCR 可复用官方翻译 Key，第三方地址要求独立凭据", async () => {
+  for (const official of [true, false]) {
+    const app = controllerHarness();
+    await app.feature.ready();
+    await app.handlers.changeProvider({ currentTarget: { value: "deepseek_ocr" } });
+    app.elements.apiKeyInput.value = "translation-key";
+    app.elements.modelBaseUrlInput.value = official ? "https://api.deepseek.com/v1" : "https://example.org/v1";
+    app.elements.modelNameInput.value = "deepseek-flash";
+    await app.handlers.save();
+    assert.equal(app.port.getCredentials().ocrProvider === "deepseek_ocr" &&
+      app.port.getCredentials().modelApiKey === "translation-key", official);
+    assert.equal(app.messages.some(([, tone, provider]) => provider === "deepseek_ocr" && tone === "error"), !official);
+  }
+});

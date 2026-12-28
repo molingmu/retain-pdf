@@ -14,7 +14,7 @@ const constants = { DEFAULT_MODEL_VERSION: "v", DEFAULT_LANGUAGE: "ch", WORKFLOW
 const ZHIPU = "https://open.bigmodel.cn/api/paas/v4";
 
 test("GLM-OCR 在服务商列表里，排在 paddle、mineru 后面", () => {
-  assert.deepEqual(OCR_PROVIDER_DEFINITIONS.map((item) => item.id), ["paddle", "mineru", "glm_ocr"]);
+  assert.deepEqual(OCR_PROVIDER_DEFINITIONS.map((item) => item.id), ["paddle", "mineru", "glm_ocr", "deepseek_ocr"]);
   assert.equal(isZhipuBaseUrl(ZHIPU), true);
   assert.equal(isZhipuBaseUrl("https://open.bigmodel.cn.evil.example/v1"), false);
   assert.equal(isZhipuBaseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1"), false);
@@ -101,4 +101,20 @@ test("智谱没有 /responses：发给后端时智谱地址的 Responses 换成 
   });
   assert.equal(payload.api_protocol, "openai", "提交翻译");
   assert.equal(connectionOverrides({ provider: "zhipu", baseUrl: ZHIPU, model: "glm-5.3-flash", apiKey: "k", apiProtocol: "openai_responses", thinking: "off" }).api_protocol, "openai", "上传选模型 / 重新翻译");
+});
+
+test("DeepSeek OCR 只复用官方翻译凭据，独立凭据优先", () => {
+  const values = { ocrProvider: "deepseek_ocr", ocrToken: "", modelApiKey: "translation-key" };
+  const api = "https://api.deepseek.com/v1";
+  const payload = assembly(api, values).buildOcrPayload("");
+  assert.equal(payload.provider, "deepseek_ocr");
+  assert.deepEqual(payload.options, { credential: "translation-key" });
+  for (const other of [ZHIPU, "https://api.deepseek.com.example.org/v1"]) {
+    assert.equal(assembly(other, values).buildOcrPayload("").options, undefined);
+  }
+  const own = assembly(api, { ...values, ocrToken: "own" }).buildOcrPayload("");
+  assert.deepEqual(own.options, { credential: "own" });
+  const ref = assembly(api, { ...values, ocrCredentialRef: "stored" }).buildOcrPayload("");
+  assert.equal(ref.credential_ref, "stored");
+  assert.equal(ref.options, undefined);
 });

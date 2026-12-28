@@ -22,7 +22,7 @@ export interface OcrProviderPublicDefinition {
      */
     shares_translation_key_host: string | null;
     /**
-     * 建任务时 ocr.provider 填它，例如 mineru、paddle、glm_ocr（智谱 GLM-OCR）、local。
+     * 建任务时 ocr.provider 填它，例如 mineru、paddle、glm_ocr（智谱 GLM-OCR）、deepseek_ocr、local。
      */
     key: string;
     display_name: string;

@@ -23,9 +23,10 @@ import {
   loadBrowserStoredConfig,
   loadDeveloperStoredConfig,
 } from "@/platform/config/persisted-config.js";
-import { defaultOcrProvider, defaultPaddleToken } from "@/platform/config/runtime.js";
+import { defaultModelBaseUrl, defaultOcrProvider, defaultPaddleToken } from "@/platform/config/runtime.js";
 import {
   createDeveloperState,
+  getDeveloperConfig,
   setDeveloperConfig,
   createDesktopState,
   setDesktopMode,
@@ -96,6 +97,7 @@ export function createHomeComposition({
     paddleToken: "",
     mineruToken: "",
     glmOcrToken: "",
+    deepseekOcrToken: "",
     translationCredentialRef: "",
     modelApiKey: "",
   }),
@@ -135,7 +137,10 @@ export function createHomeComposition({
   const workflowView = createWorkflowViewFeature({
     uploadTilePort: uploadView.uploadTilePort,
     // 上传弹窗挑 OCR：没设好的那几家灰掉；默认那家照设置里的。
-    ocrReady: (providerId) => credentialsStatePort.isOcrReady?.({ providerId, defaultPaddleToken }) ?? true,
+    ocrReady: (providerId) => credentialsStatePort.isOcrReady?.({
+      providerId, defaultPaddleToken,
+      translationBaseUrl: String(getDeveloperConfig(legacyState).baseUrl || defaultModelBaseUrl()),
+    }) ?? true,
     settingsOcrProvider: () => credentialsStatePort.getCredentials()?.ocrProvider || defaultOcrProvider(),
   });
   const statusArea = createStatusAreaFeature({ documentRef });

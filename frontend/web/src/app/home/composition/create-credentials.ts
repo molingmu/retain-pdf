@@ -134,6 +134,13 @@ export function createCredentials({
     if (providerId === "mineru") {
       return validateMineruToken(resolvedApiPrefix, { mineru_token: resolvedToken });
     }
+    if (providerId === "deepseek_ocr") {
+      const result = await validateDeepSeekTokenOverride(resolvedApiPrefix, {
+        api_key: resolvedToken, base_url: "https://api.deepseek.com/v1",
+        model: "deepseek-flash", api_protocol: "openai",
+      });
+      return result.ok ? { ...result, summary: "DeepSeek API Key 可用，尚未测试 PDF 识别" } : result;
+    }
     if (providerId === "glm_ocr") {
       // 后端没有 GLM-OCR 专用检测：借翻译的检测接口试这个智谱 key（providers.ts 的 glmOcrProbePayload）。
       return describeGlmOcrProbe(await validateDeepSeekTokenOverride(resolvedApiPrefix, glmOcrProbePayload(resolvedToken)));

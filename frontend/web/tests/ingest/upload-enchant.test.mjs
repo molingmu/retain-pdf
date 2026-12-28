@@ -102,8 +102,9 @@ test("这次选的 OCR：没设好的灰掉、不会被用上；选回默认那�
     ["paddle", true, true],
     ["mineru", true, false],
     ["glm_ocr", false, false],
+    ["deepseek_ocr", false, false],
   ]);
-  assert.ok(choices.every((choice) => choice.logo), "三家都有标志");
+  assert.ok(choices.every((choice) => choice.logo), "每家都有标志");
   assert.equal(view.uploadOcrProvider(), "");
   view.setUploadOcr("MinerU");
   assert.equal(view.store.getSnapshot().uploadOcr, "mineru");

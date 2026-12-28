@@ -33,7 +33,7 @@ export function createCredentialAccess({
     return Boolean(
       credentials.ocrCredentialRef
       || credentialsStatePort.getOcrToken?.({ defaultPaddleToken })
-      // GLM-OCR 可以借智谱翻译的 key。
+      // 已保存的 OCR 设置可复用同一服务商的翻译 Key。
       || (ocrKeyBorrowable(credentials.ocrProvider) && (credentials.modelApiKey || credentials.translationCredentialRef)),
     );
   }

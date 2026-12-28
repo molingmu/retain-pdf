@@ -13,6 +13,7 @@ export interface DesktopConfigPayload {
   paddleToken?: string;
   mineruToken?: string;
   glmOcrToken?: string;
+  deepseekOcrToken?: string;
   translationCredentialRef?: string;
   modelApiKey?: string;
   browserConfig?: Partial<BrowserStoredConfig> | BrowserStoredConfig;

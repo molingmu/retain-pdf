@@ -8,6 +8,7 @@ export interface DesktopCredentialSnapshot {
   paddleToken?: string;
   mineruToken?: string;
   glmOcrToken?: string;
+  deepseekOcrToken?: string;
   modelApiKey?: string;
 }
 
@@ -25,8 +26,8 @@ function filled(value: unknown): boolean {
  * 判据沿用 credential-vault 已有的那条（OCR + 翻译两边都要有凭据），只是同时接受
  * 明文 token：早于凭据库的快照里只有 token 没有 ref，它们同样是配好了的。
  *
- * OCR provider 都是在线服务、都需要 token（见 OCR_PROVIDER_DEFINITIONS）；只有 GLM-OCR 可以不填自己的，
- * 借智谱翻译的 key（保存设置时已经核过翻译是智谱）。
+ * OCR provider 都是在线服务、都需要 token（见 OCR_PROVIDER_DEFINITIONS）；GLM-OCR 和 DeepSeek OCR
+ * 可复用同一官方接口的翻译凭据（保存设置时核对）。
  */
 export function hasDesktopCredentials(snapshot?: DesktopCredentialSnapshot | null): boolean {
   const config = (snapshot && typeof snapshot === "object" ? snapshot : {}) as Record<string, unknown>;

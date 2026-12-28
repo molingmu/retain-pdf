@@ -32,7 +32,7 @@ test("MinerU：Token 本机保存、明文回填，切回 Paddle 保留各自 To
     const pick = (provider) => byId(dom, "browser-ocr-provider-select").querySelector(`[data-ocr-provider-option="${provider}"]`).click();
     assert.deepEqual(
       [...byId(dom, "browser-ocr-provider-select").querySelectorAll("[role=radio]")].map((option) => option.dataset.ocrProviderOption),
-      ["paddle", "mineru", "glm_ocr"],
+      ["paddle", "mineru", "glm_ocr", "deepseek_ocr"],
     );
     await waitForDialogReady();
     typeInput(dom, byId(dom, "browser-paddle-token"), "paddle-ui-fixture");
@@ -370,4 +370,40 @@ test("凭据入口：设置 API 区内嵌工作台；#credential-gate-action 也
   root.unmount();
   services.dispose();
   host.remove();
+});
+
+test("DeepSeek OCR 面板检测独立 Key，保存后保留翻译 Key", async () => {
+  const calls = [];
+  dom.window.localStorage.clear();
+  const services = createServices({
+    validateOcrToken: undefined,
+    validateDeepSeekToken: async (_prefix, payload) => {
+      calls.push(payload);
+      return { ok: true, status: "valid" };
+    },
+  });
+  const { host, root } = await bootHomeApp(dom, { services });
+  try {
+    document.dispatchEvent(new CustomEvent(APP_EVENTS.openBrowserCredentials));
+    await waitFor(() => byId(dom, "browser-ocr-provider-select"), "OCR 提供商选择器");
+    await waitForDialogReady();
+    byId(dom, "browser-ocr-provider-select").querySelector('[data-ocr-provider-option="deepseek_ocr"]').click();
+    const button = byId(dom, "browser-deepseek_ocr-validate-btn");
+    await waitFor(() => !button.closest("section").hidden, "DeepSeek OCR 面板");
+    typeInput(dom, button.closest("section").querySelector("input"), "ocr-fixture");
+    typeInput(dom, byId(dom, "browser-api-key"), "translation-fixture");
+    clickWithMouseDown(dom, button);
+    await waitFor(() => calls.some((call) => call.api_key === "ocr-fixture"), "检测独立 Key");
+    const request = calls.find((call) => call.api_key === "ocr-fixture");
+    assert.equal(request.base_url, "https://api.deepseek.com/v1");
+    clickWithMouseDown(dom, byId(dom, "browser-credentials-save-btn"));
+    await waitFor(() => byId(dom, "browser-credentials-status").textContent.includes("已保存"), "保存独立 Key");
+    const stored = JSON.stringify(dom.window.localStorage);
+    assert.match(stored, /ocr-fixture/);
+    assert.match(stored, /translation-fixture/);
+  } finally {
+    root.unmount();
+    services.dispose();
+    host.remove();
+  }
 });

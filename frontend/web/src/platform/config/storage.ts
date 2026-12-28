@@ -11,6 +11,7 @@ export interface BrowserStoredConfig {
   paddleToken: string;
   mineruToken: string;
   glmOcrToken: string;
+  deepseekOcrToken: string;
   translationCredentialRef: string;
   /** Browser-local value. Desktop persists the same field in desktop-config.json. */
   modelApiKey: string;
@@ -34,6 +35,7 @@ export interface RuntimeConfig {
   paddleToken?: string;
   mineruToken?: string;
   glmOcrToken?: string;
+  deepseekOcrToken?: string;
   translationCredentialRef?: string;
   modelApiKey?: string;
   model?: string;
@@ -93,6 +95,7 @@ export function normalizeBrowserStoredConfig(
     paddleToken: typeof source.paddleToken === "string" ? source.paddleToken : "",
     mineruToken: typeof source.mineruToken === "string" ? source.mineruToken.trim() : "",
     glmOcrToken: typeof source.glmOcrToken === "string" ? source.glmOcrToken.trim() : "",
+    deepseekOcrToken: typeof source.deepseekOcrToken === "string" ? source.deepseekOcrToken.trim() : "",
     translationCredentialRef: typeof source.translationCredentialRef === "string"
       ? source.translationCredentialRef.trim()
       : "",
@@ -116,6 +119,7 @@ export function desktopRuntimeToBrowserConfig(
     paddleToken: source.paddleToken as string | undefined,
     mineruToken: source.mineruToken as string | undefined,
     glmOcrToken: source.glmOcrToken as string | undefined,
+    deepseekOcrToken: source.deepseekOcrToken as string | undefined,
     translationCredentialRef: source.translationCredentialRef as string | undefined,
     modelApiKey: source.modelApiKey as string | undefined,
   });
@@ -135,6 +139,7 @@ export function buildRuntimeConfig(
     paddleToken: nextBrowserConfig.paddleToken,
     mineruToken: nextBrowserConfig.mineruToken,
     glmOcrToken: nextBrowserConfig.glmOcrToken,
+    deepseekOcrToken: nextBrowserConfig.deepseekOcrToken,
     translationCredentialRef: nextBrowserConfig.translationCredentialRef,
     modelApiKey: nextBrowserConfig.modelApiKey,
     developerConfig: nextDeveloperConfig,

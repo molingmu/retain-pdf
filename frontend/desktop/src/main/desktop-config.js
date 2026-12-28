@@ -32,6 +32,7 @@ function createDesktopConfigStore(app, options = {}) {
       translationCredentialRef: "",
       mineruToken: "",
       glmOcrToken: "",
+      deepseekOcrToken: "",
       paddleToken: "",
       modelApiKey: "",
       model: DEFAULT_MODEL,
@@ -168,6 +169,7 @@ function buildBrowserConfig(config) {
     translationCredentialRef: config.translationCredentialRef || "",
     mineruToken: config.mineruToken || "",
     glmOcrToken: config.glmOcrToken || "",
+    deepseekOcrToken: config.deepseekOcrToken || "",
     paddleToken: config.paddleToken || "",
     modelApiKey: config.modelApiKey || "",
   };
@@ -178,7 +180,7 @@ function hasOwn(target, key) {
 }
 
 // 每家 OCR 的 key 存在哪个字段。GLM-OCR（智谱）没有任务级的专用字段，网页端提交时放进 ocr.options.credential。
-const OCR_TOKEN_FIELDS = { paddle: "paddleToken", mineru: "mineruToken", glm_ocr: "glmOcrToken" };
+const OCR_TOKEN_FIELDS = { paddle: "paddleToken", mineru: "mineruToken", deepseek_ocr: "deepseekOcrToken", glm_ocr: "glmOcrToken" };
 
 function normalizeOcrProvider(value) {
   return Object.hasOwn(OCR_TOKEN_FIELDS, value) ? value : DEFAULT_OCR_PROVIDER;
@@ -192,6 +194,7 @@ function normalizeDesktopConfig(raw = {}) {
   const defaults = {
     mineruToken: "",
     glmOcrToken: "",
+    deepseekOcrToken: "",
     ocrCredentialRef: "",
     translationCredentialRef: "",
     paddleToken: "",
@@ -209,6 +212,7 @@ function normalizeDesktopConfig(raw = {}) {
     ),
     mineruToken: normalizeTrimmedString(raw.mineruToken, defaults.mineruToken),
     glmOcrToken: normalizeTrimmedString(raw.glmOcrToken, defaults.glmOcrToken),
+    deepseekOcrToken: normalizeTrimmedString(raw.deepseekOcrToken, defaults.deepseekOcrToken),
     paddleToken: normalizeTrimmedString(raw.paddleToken, defaults.paddleToken),
     modelApiKey: normalizeTrimmedString(raw.modelApiKey, defaults.modelApiKey),
     model: normalizeTrimmedString(raw.model, defaults.model),
@@ -231,6 +235,7 @@ function mergeDesktopConfig(currentConfig, payload = {}) {
     "translationCredentialRef",
     "mineruToken",
     "glmOcrToken",
+    "deepseekOcrToken",
     "paddleToken",
     "modelApiKey",
     "model",

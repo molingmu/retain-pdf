@@ -8,7 +8,7 @@ import {
   getOcrProviderDefinition,
   inferTranslationProvider,
   TRANSLATION_PROVIDER_DEFINITION,
-  isZhipuBaseUrl,
+  canShareOcrKey,
 } from "@/platform/config/providers.js";
 import { savePersistedBrowserStoredConfig } from "@/platform/config/persisted-config.js";
 import { notifyCredentialsChanged } from "@/platform/contracts/credentials-contract.js";
@@ -154,6 +154,7 @@ export function createBrowserCredentialSaveFlow({
       paddleToken: `${raw.paddleToken || ""}`.trim() || `${existing.paddleToken || ""}`.trim(),
       mineruToken: `${raw.mineruToken || ""}`.trim() || `${existing.mineruToken || ""}`.trim(),
       glmOcrToken: `${raw.glmOcrToken || ""}`.trim() || `${existing.glmOcrToken || ""}`.trim(),
+      deepseekOcrToken: `${raw.deepseekOcrToken || ""}`.trim() || `${existing.deepseekOcrToken || ""}`.trim(),
       modelApiKey: `${raw.modelApiKey || ""}`.trim() || (sameTranslationProvider ? `${existing.modelApiKey || ""}`.trim() : ""),
       modelBaseUrl: `${raw.modelBaseUrl || ""}`.trim()
         || `${existingTaskOptions.baseUrl || ""}`.trim()
@@ -169,8 +170,8 @@ export function createBrowserCredentialSaveFlow({
     const existingTranslationCredentialRef = sameTranslationProvider ? `${existing.translationCredentialRef || ""}`.trim() : "";
     const translationError = translationConfigError(values.modelBaseUrl, values.modelName);
     const workersError = translationWorkersError(values.translationWorkers, translation.getCurrentProvider());
-    // GLM-OCR 不填自己的 key 时借翻译的 key，前提是翻译接口就是智谱（别家的 key 不会发给智谱）。
-    const ocrKeyBorrowed = definition.id === "glm_ocr" && isZhipuBaseUrl(values.modelBaseUrl);
+    // 仅允许复用同一家官方服务的翻译 Key。
+    const ocrKeyBorrowed = canShareOcrKey(definition.id, values.modelBaseUrl);
     const ocrMissing = !ocrToken && !existingOcrCredentialRef && !ocrKeyBorrowed;
     if (ocrMissing
       || (!modelApiKey && !existingTranslationCredentialRef)
@@ -222,6 +223,7 @@ export function createBrowserCredentialSaveFlow({
         paddleToken: definition.id === "paddle" ? ocrToken : existing.paddleToken || "",
         mineruToken: definition.id === "mineru" ? ocrToken : existing.mineruToken || "",
         glmOcrToken: definition.id === "glm_ocr" ? ocrToken : existing.glmOcrToken || "",
+        deepseekOcrToken: definition.id === "deepseek_ocr" ? ocrToken : existing.deepseekOcrToken || "",
         translationCredentialRef,
         modelApiKey,
       };
@@ -249,6 +251,7 @@ export function createBrowserCredentialSaveFlow({
             paddleToken: nextCredentials.paddleToken,
             mineruToken: nextCredentials.mineruToken,
             glmOcrToken: nextCredentials.glmOcrToken,
+            deepseekOcrToken: nextCredentials.deepseekOcrToken,
             modelApiKey,
             translationCredentialRef,
           },

@@ -33,6 +33,7 @@ export interface CredentialDialogElements {
   paddleInput?: HTMLInputElement | null;
   mineruInput?: HTMLInputElement | null;
   glmOcrInput?: HTMLInputElement | null;
+  deepseekOcrInput?: HTMLInputElement | null;
   apiKeyInput?: HTMLInputElement | null;
   modelBaseUrlInput?: HTMLInputElement | null;
   modelNameInput?: HTMLInputElement | null;
@@ -321,6 +322,7 @@ export function mountBrowserCredentialsFeature({
       [elements.paddleInput, current.paddleToken],
       [elements.mineruInput, current.mineruToken],
       [elements.glmOcrInput, current.glmOcrToken],
+      [elements.deepseekOcrInput, current.deepseekOcrToken],
       [elements.apiKeyInput, current.modelApiKey],
     ] as const) {
       if (input && !input.value) input.value = value || "";

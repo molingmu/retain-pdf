@@ -19,6 +19,7 @@ function normalizeCredentials(payload: Partial<CredentialsFields> = {}): Credent
     paddleToken: payload.paddleToken,
     mineruToken: payload.mineruToken,
     glmOcrToken: payload.glmOcrToken,
+    deepseekOcrToken: payload.deepseekOcrToken,
     translationCredentialRef: payload.translationCredentialRef,
     modelApiKey: payload.modelApiKey,
   }) as CredentialsFields;

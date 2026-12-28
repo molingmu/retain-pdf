@@ -9,6 +9,7 @@ export interface CredentialDialogValues {
   paddleToken: string;
   mineruToken?: string;
   glmOcrToken?: string;
+  deepseekOcrToken?: string;
   modelApiKey: string;
   modelBaseUrl: string;
   modelName: string;
@@ -24,6 +25,7 @@ export interface CredentialDialogElementsLike {
   paddleInput?: { value?: string } | null;
   mineruInput?: { value?: string } | null;
   glmOcrInput?: { value?: string } | null;
+  deepseekOcrInput?: { value?: string } | null;
   apiKeyInput?: { value?: string } | null;
   modelBaseUrlInput?: { value?: string } | null;
   modelNameInput?: { value?: string } | null;
@@ -41,7 +43,7 @@ export interface ReadCredentialDialogValuesOptions {
 }
 
 export interface BuildBrowserCredentialConfigOptions {
-  values: Pick<CredentialDialogValues, "paddleToken" | "mineruToken" | "glmOcrToken" | "modelApiKey" | "ocrCredentialRef" | "translationCredentialRef">;
+  values: Pick<CredentialDialogValues, "paddleToken" | "mineruToken" | "glmOcrToken" | "deepseekOcrToken" | "modelApiKey" | "ocrCredentialRef" | "translationCredentialRef">;
   currentOcrProvider: () => string;
   defaultModelApiKey?: () => string;
 }
@@ -58,6 +60,7 @@ export function readCredentialDialogValues({
     paddleInput,
     mineruInput,
     glmOcrInput,
+    deepseekOcrInput,
     apiKeyInput,
     modelBaseUrlInput,
     modelNameInput,
@@ -70,6 +73,7 @@ export function readCredentialDialogValues({
     paddleToken: paddleInput?.value?.trim() || "",
     mineruToken: mineruInput?.value?.trim() || "",
     glmOcrToken: glmOcrInput?.value?.trim() || "",
+    deepseekOcrToken: deepseekOcrInput?.value?.trim() || "",
     modelApiKey: apiKeyInput?.value?.trim() || "",
     modelBaseUrl: modelBaseUrlInput?.value?.trim() || "",
     modelName: modelNameInput?.value?.trim() || "",
@@ -91,6 +95,7 @@ export function buildBrowserCredentialConfig({
     paddleToken: values.paddleToken,
     mineruToken: values.mineruToken || "",
     glmOcrToken: values.glmOcrToken || "",
+    deepseekOcrToken: values.deepseekOcrToken || "",
     translationCredentialRef: `${values.translationCredentialRef || ""}`.trim(),
     modelApiKey: `${values.modelApiKey || defaultModelApiKey?.() || ""}`.trim(),
   };
@@ -112,10 +117,11 @@ export function buildTaskOptionsFromDialogValues({
 }
 
 export function ocrTokenFromDialogValues(
-  values: Partial<Pick<CredentialDialogValues, "paddleToken" | "mineruToken" | "glmOcrToken">> = {},
+  values: Partial<Pick<CredentialDialogValues, "paddleToken" | "mineruToken" | "glmOcrToken" | "deepseekOcrToken">> = {},
   providerId = "paddle",
 ) {
   if (providerId === "mineru") return values.mineruToken || "";
   if (providerId === "glm_ocr") return values.glmOcrToken || "";
+  if (providerId === "deepseek_ocr") return values.deepseekOcrToken || "";
   return values.paddleToken || "";
 }

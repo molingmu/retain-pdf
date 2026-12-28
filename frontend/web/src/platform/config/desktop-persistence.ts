@@ -121,6 +121,7 @@ async function saveDesktopPersistedConfig(partial: DesktopPersistedConfigPatch =
     paddleToken: merged.browserConfig.paddleToken,
     mineruToken: merged.browserConfig.mineruToken,
     glmOcrToken: merged.browserConfig.glmOcrToken,
+    deepseekOcrToken: merged.browserConfig.deepseekOcrToken,
     translationCredentialRef: merged.browserConfig.translationCredentialRef,
     modelApiKey: merged.browserConfig.modelApiKey,
     developerConfig: merged.developerConfig,

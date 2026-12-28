@@ -37,6 +37,7 @@ test("builds the complete runtime config for the active backend port", () => {
     translationCredentialRef: "cred_translation",
     mineruToken: "mineru-token",
     glmOcrToken: "",
+    deepseekOcrToken: "",
     paddleToken: "paddle-token",
     modelApiKey: "model-key",
     model: "model-name",

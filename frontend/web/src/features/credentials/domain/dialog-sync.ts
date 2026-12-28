@@ -30,6 +30,7 @@ export function syncCredentialDialogFields({
     paddleInput,
     mineruInput,
     glmOcrInput,
+    deepseekOcrInput,
     apiKeyInput,
     modelBaseUrlInput,
     modelNameInput,
@@ -45,6 +46,9 @@ export function syncCredentialDialogFields({
   }
   if (mineruInput) {
     mineruInput.value = credentials.mineruToken || "";
+  }
+  if (deepseekOcrInput) {
+    deepseekOcrInput.value = credentials.deepseekOcrToken || "";
   }
   if (glmOcrInput) {
     glmOcrInput.value = credentials.glmOcrToken || "";

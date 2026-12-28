@@ -164,7 +164,13 @@ export function createWorkflowAndUpload({
       if (isOcrOnly()) {
         const credentials = credentialsStatePort.getCredentials();
         const chosen = workflowView.uploadOcrProvider?.() || "";
-        if (chosen) return credentialsStatePort.isOcrReady?.({ providerId: chosen, defaultPaddleToken: () => defaultPaddleToken() }) ?? true;
+        if (credentialsStatePort.isOcrReady) {
+          return credentialsStatePort.isOcrReady({
+            providerId: chosen || credentials.ocrProvider,
+            defaultPaddleToken: () => defaultPaddleToken(),
+            translationBaseUrl: String(getDeveloperConfig(legacyState).baseUrl || defaultModelBaseUrl()),
+          });
+        }
         const token = credentialsStatePort.getOcrToken({ defaultPaddleToken: () => defaultPaddleToken() }) || "";
         return Boolean(credentials.ocrCredentialRef || token);
       }

@@ -73,6 +73,26 @@ export const OCR_PROVIDER_DEFINITIONS = [
     // 同样切成 10 页一片交（glm_ocr_driver.py），它「≤50MB」的限制落在每一片上。
     maxBytes: 0,
   },
+  {
+    id: "deepseek_ocr",
+    label: "DeepSeek OCR",
+    description: "上传 PDF 到 DeepSeek 识别版面，每份最多 1000 页、100 MiB。",
+    logo: VENDOR_LOGOS.deepseek,
+    tokenField: "",
+    inlineOption: "credential",
+    runtimeConfigKey: "deepseekOcrToken",
+    tokenLabel: "DeepSeek API Key",
+    tokenPlaceholder: "使用 DeepSeek 官方翻译接口时可留空",
+    validationButtonLabel: "检测 DeepSeek Key",
+    validationIdleMessage: "检测只验证 API Key，不上传 PDF",
+    validationMissingMessage: "请填写 DeepSeek API Key，或使用 DeepSeek 官方翻译接口。",
+    validationUnavailableMessage: "",
+    docsUrl: "https://api-docs.deepseek.com/zh-cn/guides/ocr/",
+    docsLabel: "OCR 接口文档",
+    supportsValidation: true,
+    maxPages: 1000,
+    maxBytes: 100 * 1024 * 1024,
+  },
 ];
 
 /** 翻译接口是智谱（open.bigmodel.cn）吗：是的话 GLM-OCR 可以不填自己的 key，后端借翻译的 key。 */
@@ -84,10 +104,15 @@ export function isZhipuBaseUrl(value: unknown): boolean {
   }
 }
 
-/** 这家 OCR 不填自己的 key 也能跑吗：GLM-OCR 可以借智谱翻译的 key。
- *  保存设置时按翻译接口是不是智谱把关（save-flow）；其余「配好了没有」的判断据此放行。 */
+/** 这家 OCR 不填自己的 key 也能跑吗：GLM-OCR 和 DeepSeek OCR 可以借各自的翻译 key。
+ *  保存设置时按翻译接口的主机名把关（save-flow）；其余「配好了没有」的判断据此放行。 */
 export function ocrKeyBorrowable(provider: unknown): boolean {
-  return normalizeOcrProvider(provider) === "glm_ocr";
+  return ["glm_ocr", "deepseek_ocr"].includes(normalizeOcrProvider(provider));
+}
+
+export function canShareOcrKey(provider: unknown, baseUrl: string): boolean {
+  if (provider === "glm_ocr") return isZhipuBaseUrl(baseUrl);
+  return provider === "deepseek_ocr" && Boolean(baseUrl?.trim()) && isOfficialDeepSeekBaseUrl(baseUrl);
 }
 
 export const TRANSLATION_PROVIDER_DEFINITION = {

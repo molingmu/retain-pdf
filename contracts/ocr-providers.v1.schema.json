@@ -11,7 +11,7 @@
       "output": "OcrProviderListView",
       "rust_view": "Vec<OcrProviderPublicDefinition>（retainpdf-data ocr_provider::provider_client_definitions）",
       "ts_consumer": "@retainpdf/contracts/ocr-providers :: OcrProviderListView",
-      "note": "多用户模式下登录即可（signed）。顺序：mineru、paddle、glm_ocr、local，配置里另加的按键名排在后面。"
+      "note": "多用户模式下登录即可（signed）。顺序：mineru、paddle、glm_ocr、deepseek_ocr、local，配置里另加的按键名排在后面。"
     }
   ],
   "definitions": {
@@ -63,7 +63,7 @@
           "type": ["string", "null"],
           "description": "（2026-11-12 起）这家 OCR 自己没有 key 时，可以借哪个翻译主机的 key：翻译接的 base_url 主机就是它才借（GLM-OCR 是 open.bigmodel.cn，和智谱翻译模型共用一个 key）。不能借为 null。"
         },
-        "key": { "type": "string", "description": "建任务时 ocr.provider 填它，例如 mineru、paddle、glm_ocr（智谱 GLM-OCR）、local。" },
+        "key": { "type": "string", "description": "建任务时 ocr.provider 填它，例如 mineru、paddle、glm_ocr（智谱 GLM-OCR）、deepseek_ocr、local。" },
         "display_name": { "type": "string" },
         "provider_kind": {
           "type": "string",

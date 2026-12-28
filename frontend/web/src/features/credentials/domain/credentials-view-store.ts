@@ -177,6 +177,7 @@ export function createCredentialsViewFeature({
       paddleInput: elementsRef.tokenInputs.paddle || null,
       mineruInput: elementsRef.tokenInputs.mineru || null,
       glmOcrInput: elementsRef.tokenInputs.glm_ocr || null,
+      deepseekOcrInput: elementsRef.tokenInputs.deepseek_ocr || null,
       apiKeyInput: elementsRef.apiKeyInput,
       modelBaseUrlInput: elementsRef.modelBaseUrlInput,
       modelNameInput: elementsRef.modelNameInput,
